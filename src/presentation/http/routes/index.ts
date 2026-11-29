@@ -1,0 +1,66 @@
+import { Router } from 'express';
+import type { AppContainer } from '../../../container.js';
+import type { AppConfig } from '../../../config/config.js';
+import { createAuthController } from '../controllers/auth.controller.js';
+import { createHealthController } from '../controllers/health.controller.js';
+import { createUploadsController } from '../controllers/uploads.controller.js';
+import { createUsersController } from '../controllers/users.controller.js';
+import { createAuthRouter } from './auth.routes.js';
+import { createHealthRouter } from './health.routes.js';
+import { createUploadsRouter } from './uploads.routes.js';
+import { createUsersRouter } from './users.routes.js';
+
+/** Builds the API router. Controllers receive only use cases, never infrastructure. */
+export function createApiRouter(container: AppContainer, config: AppConfig): Router {
+  const router = Router();
+
+  router.use(
+    '/health',
+    createHealthRouter(
+      createHealthController({
+        databases: container.databases,
+        startedAt: container.startedAt,
+        version: container.version,
+        environment: config.env,
+      }),
+    ),
+  );
+
+  router.use(
+    '/api/auth',
+    createAuthRouter(
+      createAuthController({
+        config,
+        register: container.useCases.createUser,
+        login: container.useCases.login,
+        refresh: container.useCases.refresh,
+        logout: container.useCases.logout,
+      }),
+    ),
+  );
+
+  router.use(
+    '/api/users',
+    createUsersRouter(
+      createUsersController({
+        getUser: container.useCases.getUser,
+        listUsers: container.useCases.listUsers,
+      }),
+      container.tokens,
+    ),
+  );
+
+  router.use(
+    '/api/uploads',
+    createUploadsRouter(
+      createUploadsController({
+        uploadFiles: container.useCases.uploadFiles,
+        deleteFile: container.useCases.deleteFile,
+      }),
+      container.tokens,
+      config,
+    ),
+  );
+
+  return router;
+}
