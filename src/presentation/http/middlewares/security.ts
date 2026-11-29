@@ -2,12 +2,8 @@ import express, { type RequestHandler } from 'express';
 import helmet from 'helmet';
 import cors from 'cors';
 import rateLimit from 'express-rate-limit';
-import type { AppConfig } from '../../../config/config.js';
-import {
-  BadRequestError,
-  ForbiddenError,
-  TooManyRequestsError,
-} from '../../../domain/errors/app-error.js';
+import type { AppConfig } from '@config/config.js';
+import { BadRequestError, ForbiddenError, TooManyRequestsError } from '@domain/errors/app-error.js';
 
 export function helmetMiddleware(): RequestHandler {
   return helmet();

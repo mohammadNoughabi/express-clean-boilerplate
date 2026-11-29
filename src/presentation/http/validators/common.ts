@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { PAGINATION_DEFAULTS } from '../../../shared/utils/pagination.js';
+import { PAGINATION_DEFAULTS } from '@shared/utils/pagination.js';
 
 export const idParamsSchema = z.strictObject({
   id: z.string().min(1).max(64),

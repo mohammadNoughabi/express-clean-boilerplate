@@ -1,11 +1,11 @@
-import type { User, UserRole } from '../../domain/entities/user.js';
-import { ConflictError } from '../../domain/errors/app-error.js';
+import type { User, UserRole } from '@domain/entities/user.js';
+import { ConflictError } from '@domain/errors/app-error.js';
 import type {
   NewUserRecord,
   UserListQuery,
   UserRepository,
-} from '../../domain/interfaces/user-repository.js';
-import type { PostgresProvider } from '../database/providers/postgres-provider.js';
+} from '@domain/interfaces/user-repository.js';
+import type { PostgresProvider } from '@infrastructure/database/providers/postgres-provider.js';
 
 interface UserRow {
   id: string;

@@ -1,4 +1,4 @@
-import type { FileInput, FileStorage, StoredFile } from '../interfaces/file-storage.js';
+import type { FileInput, FileStorage, StoredFile } from '@application/interfaces/file-storage.js';
 
 export class UploadFilesUseCase {
   constructor(private readonly storage: FileStorage) {}

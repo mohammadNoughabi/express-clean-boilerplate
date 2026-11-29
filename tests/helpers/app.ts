@@ -1,11 +1,11 @@
 import os from 'node:os';
 import path from 'node:path';
 import pino from 'pino';
-import { createApp } from '../../src/app.js';
-import { buildConfig, type AppConfig } from '../../src/config/config.js';
-import { parseEnv } from '../../src/config/env.js';
-import { createContainer, type AppContainer } from '../../src/container.js';
-import { DatabaseManager } from '../../src/infrastructure/database/database-manager.js';
+import { createApp } from '@/app.js';
+import { buildConfig, type AppConfig } from '@config/config.js';
+import { parseEnv } from '@config/env.js';
+import { createContainer, type AppContainer } from '@/container.js';
+import { DatabaseManager } from '@infrastructure/database/database-manager.js';
 
 export const testLogger = pino({ level: 'silent' });
 

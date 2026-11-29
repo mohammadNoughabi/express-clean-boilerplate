@@ -1,4 +1,4 @@
-import type { FileStorage } from '../interfaces/file-storage.js';
+import type { FileStorage } from '@application/interfaces/file-storage.js';
 
 export class DeleteFileUseCase {
   constructor(private readonly storage: FileStorage) {}

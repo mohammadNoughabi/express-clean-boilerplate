@@ -1,5 +1,5 @@
 import type { Request, Response } from 'express';
-import type { DatabaseManager } from '../../../infrastructure/database/database-manager.js';
+import type { DatabaseManager } from '@infrastructure/database/database-manager.js';
 
 export interface HealthControllerDeps {
   readonly databases: DatabaseManager;

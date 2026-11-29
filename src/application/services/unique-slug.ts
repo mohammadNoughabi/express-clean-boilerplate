@@ -1,4 +1,4 @@
-import { ConflictError, BadRequestError } from '../../domain/errors/app-error.js';
+import { ConflictError, BadRequestError } from '@domain/errors/app-error.js';
 
 /**
  * Returns a slug that is not yet taken by appending -2, -3, ... as needed.

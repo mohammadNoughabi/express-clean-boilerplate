@@ -1,9 +1,6 @@
 import { z } from 'zod';
-import type {
-  RefreshSession,
-  RefreshSessionStore,
-} from '../../application/interfaces/session-store.js';
-import type { RedisProvider } from '../database/providers/redis-provider.js';
+import type { RefreshSession, RefreshSessionStore } from '@application/interfaces/session-store.js';
+import type { RedisProvider } from '@infrastructure/database/providers/redis-provider.js';
 
 const storedSessionSchema = z.object({
   userId: z.string(),

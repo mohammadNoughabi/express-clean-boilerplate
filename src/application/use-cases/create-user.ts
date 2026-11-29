@@ -1,9 +1,9 @@
-import type { UserRole } from '../../domain/entities/user.js';
-import { ConflictError } from '../../domain/errors/app-error.js';
-import { parseEmail } from '../../domain/value-objects/email.js';
-import type { UserRepository } from '../../domain/interfaces/user-repository.js';
-import { toPublicUser, type PublicUser } from '../dtos/user-dto.js';
-import type { PasswordHasher } from '../interfaces/password-hasher.js';
+import type { UserRole } from '@domain/entities/user.js';
+import { ConflictError } from '@domain/errors/app-error.js';
+import { parseEmail } from '@domain/value-objects/email.js';
+import type { UserRepository } from '@domain/interfaces/user-repository.js';
+import { toPublicUser, type PublicUser } from '@application/dtos/user-dto.js';
+import type { PasswordHasher } from '@application/interfaces/password-hasher.js';
 
 export interface CreateUserCommand {
   readonly email: string;
@@ -31,7 +31,7 @@ export class CreateUserUseCase {
       email,
       name: command.name,
       passwordHash,
-      role: command.role ?? 'user',
+      role: command.role ?? 'regular',
     });
     return toPublicUser(user);
   }

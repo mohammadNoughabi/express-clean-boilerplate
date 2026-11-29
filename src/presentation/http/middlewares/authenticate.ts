@@ -1,9 +1,9 @@
 import type { RequestHandler, Response } from 'express';
-import type { TokenService } from '../../../application/interfaces/token-service.js';
-import type { UserRole } from '../../../domain/entities/user.js';
-import { ForbiddenError, UnauthorizedError } from '../../../domain/errors/app-error.js';
-import { ACCESS_TOKEN_COOKIE } from '../../../shared/constants/index.js';
-import { readCookie } from '../cookies.js';
+import type { TokenService } from '@application/interfaces/token-service.js';
+import type { UserRole } from '@domain/entities/user.js';
+import { ForbiddenError, UnauthorizedError } from '@domain/errors/app-error.js';
+import { ACCESS_TOKEN_COOKIE } from '@shared/constants/index.js';
+import { readCookie } from '@presentation/http/cookies.js';
 
 export interface AuthPrincipal {
   readonly userId: string;

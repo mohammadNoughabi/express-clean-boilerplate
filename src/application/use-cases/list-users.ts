@@ -1,4 +1,4 @@
-import type { UserRepository } from '../../domain/interfaces/user-repository.js';
+import type { UserRepository } from '@domain/interfaces/user-repository.js';
 import {
   buildPaginationMeta,
   resolvePagination,

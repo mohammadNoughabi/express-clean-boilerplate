@@ -1,4 +1,4 @@
-import type { User, UserRole } from '../../domain/entities/user.js';
+import type { User, UserRole } from '@domain/entities/user.js';
 
 /** The only representation of a user that leaves the application layer. Never includes the password hash. */
 export interface PublicUser {

@@ -1,9 +1,9 @@
 import type { Logger } from 'pino';
-import type { AppConfig } from '../../config/config.js';
-import { DatabaseManager } from './database-manager.js';
-import { MongoProvider } from './providers/mongo-provider.js';
-import { PostgresProvider } from './providers/postgres-provider.js';
-import { RedisProvider } from './providers/redis-provider.js';
+import type { AppConfig } from '@config/config.js';
+import { DatabaseManager } from '@infrastructure/database/database-manager.js';
+import { MongoProvider } from '@infrastructure/database/providers/mongo-provider.js';
+import { PostgresProvider } from '@infrastructure/database/providers/postgres-provider.js';
+import { RedisProvider } from '@infrastructure/database/providers/redis-provider.js';
 
 /** Composition point for database providers. Only providers with a configured URL are registered. */
 export function createDatabaseManager(config: AppConfig, logger: Logger): DatabaseManager {

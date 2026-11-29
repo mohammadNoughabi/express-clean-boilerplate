@@ -1,6 +1,6 @@
 import type { Response } from 'express';
-import type { PaginationMeta } from '../../shared/utils/pagination.js';
-import type { ApiSuccessBody } from '../../shared/types/api.js';
+import type { PaginationMeta } from '@shared/utils/pagination.js';
+import type { ApiSuccessBody } from '@shared/types/api.js';
 
 export function sendSuccess(res: Response, status: number, data: unknown): void {
   const body: ApiSuccessBody<unknown> = { success: true, data };

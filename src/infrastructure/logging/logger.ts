@@ -1,5 +1,5 @@
 import pino, { type Logger, type LoggerOptions } from 'pino';
-import { getConfig } from '../../config/config.js';
+import { getConfig } from '@config/config.js';
 
 /** Paths whose values must never appear in logs. */
 export const REDACT_PATHS: string[] = [

@@ -1,6 +1,6 @@
 import { Router } from 'express';
-import type { createHealthController } from '../controllers/health.controller.js';
-import { asyncHandler } from '../middlewares/async-handler.js';
+import type { createHealthController } from '@presentation/http/controllers/health.controller.js';
+import { asyncHandler } from '@presentation/http/middlewares/async-handler.js';
 
 type HealthController = ReturnType<typeof createHealthController>;
 

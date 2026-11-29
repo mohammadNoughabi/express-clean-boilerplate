@@ -1,5 +1,5 @@
-import { toPublicUser, type AuthResult } from '../dtos/user-dto.js';
-import type { SessionManager } from '../services/session-manager.js';
+import { toPublicUser, type AuthResult } from '@application/dtos/user-dto.js';
+import type { SessionManager } from '@application/services/session-manager.js';
 
 export class RefreshSessionUseCase {
   constructor(private readonly sessions: SessionManager) {}

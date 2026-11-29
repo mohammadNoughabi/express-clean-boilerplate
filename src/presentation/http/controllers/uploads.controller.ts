@@ -1,11 +1,11 @@
 import type { Request, Response } from 'express';
 import type { z } from 'zod';
-import type { UploadFilesUseCase } from '../../../application/use-cases/upload-files.js';
-import type { DeleteFileUseCase } from '../../../application/use-cases/delete-file.js';
-import { BadRequestError } from '../../../domain/errors/app-error.js';
-import { sendSuccess } from '../response.js';
-import { validatedInput } from '../middlewares/validate.js';
-import type { fileKeyParamsSchema } from '../validators/upload.validators.js';
+import type { UploadFilesUseCase } from '@application/use-cases/upload-files.js';
+import type { DeleteFileUseCase } from '@application/use-cases/delete-file.js';
+import { BadRequestError } from '@domain/errors/app-error.js';
+import { sendSuccess } from '@presentation/http/response.js';
+import { validatedInput } from '@presentation/http/middlewares/validate.js';
+import type { fileKeyParamsSchema } from '@presentation/http/validators/upload.validators.js';
 
 export interface UploadsControllerDeps {
   readonly uploadFiles: UploadFilesUseCase;

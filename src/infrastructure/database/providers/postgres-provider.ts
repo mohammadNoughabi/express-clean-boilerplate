@@ -1,5 +1,5 @@
 import { Pool } from 'pg';
-import type { DatabaseProvider } from '../types.js';
+import type { DatabaseProvider } from '@infrastructure/database/types.js';
 
 /** Idempotent schema migrations, applied in order at connect time. Append new statements; never edit old ones. */
 const MIGRATIONS: readonly string[] = [

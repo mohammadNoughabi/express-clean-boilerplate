@@ -1,5 +1,5 @@
 import { Redis } from 'ioredis';
-import type { DatabaseProvider } from '../types.js';
+import type { DatabaseProvider } from '@infrastructure/database/types.js';
 
 export class RedisProvider implements DatabaseProvider {
   readonly name = 'redis';

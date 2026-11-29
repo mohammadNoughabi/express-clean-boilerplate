@@ -1,13 +1,9 @@
 import { randomUUID } from 'node:crypto';
 import { mkdir, unlink, writeFile } from 'node:fs/promises';
 import path from 'node:path';
-import type {
-  FileInput,
-  FileStorage,
-  StoredFile,
-} from '../../application/interfaces/file-storage.js';
-import { BadRequestError, NotFoundError } from '../../domain/errors/app-error.js';
-import { UPLOAD_EXTENSIONS } from '../../shared/constants/index.js';
+import type { FileInput, FileStorage, StoredFile } from '@application/interfaces/file-storage.js';
+import { BadRequestError, NotFoundError } from '@domain/errors/app-error.js';
+import { UPLOAD_EXTENSIONS } from '@shared/constants/index.js';
 
 /** Generated keys look like "<uuid>.<ext>". Anything else is rejected before touching the filesystem. */
 const KEY_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.[a-z]{2,4}$/;

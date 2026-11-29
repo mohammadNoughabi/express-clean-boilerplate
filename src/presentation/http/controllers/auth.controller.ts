@@ -1,15 +1,15 @@
 import type { Request, Response } from 'express';
-import type { AppConfig } from '../../../config/config.js';
-import type { CreateUserUseCase } from '../../../application/use-cases/create-user.js';
-import type { LoginUserUseCase } from '../../../application/use-cases/login-user.js';
-import type { RefreshSessionUseCase } from '../../../application/use-cases/refresh-session.js';
-import type { LogoutUserUseCase } from '../../../application/use-cases/logout-user.js';
-import { UnauthorizedError } from '../../../domain/errors/app-error.js';
-import { REFRESH_TOKEN_COOKIE } from '../../../shared/constants/index.js';
+import type { AppConfig } from '@config/config.js';
+import type { CreateUserUseCase } from '@application/use-cases/create-user.js';
+import type { LoginUserUseCase } from '@application/use-cases/login-user.js';
+import type { RefreshSessionUseCase } from '@application/use-cases/refresh-session.js';
+import type { LogoutUserUseCase } from '@application/use-cases/logout-user.js';
+import { UnauthorizedError } from '@domain/errors/app-error.js';
+import { REFRESH_TOKEN_COOKIE } from '@shared/constants/index.js';
 import { clearAuthCookies, readCookie, setAuthCookies } from '../cookies.js';
-import { sendSuccess } from '../response.js';
-import { validatedInput } from '../middlewares/validate.js';
-import type { LoginBody, RegisterBody } from '../validators/auth.validators.js';
+import { sendSuccess } from '@presentation/http/response.js';
+import { validatedInput } from '@presentation/http/middlewares/validate.js';
+import type { LoginBody, RegisterBody } from '@presentation/http/validators/auth.validators.js';
 
 export interface AuthControllerDeps {
   readonly config: AppConfig;

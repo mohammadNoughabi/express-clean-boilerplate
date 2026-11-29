@@ -3,23 +3,23 @@ import express, { type Express } from 'express';
 import helmet from 'helmet';
 import type { Logger } from 'pino';
 import swaggerUi from 'swagger-ui-express';
-import type { AppConfig } from './config/config.js';
-import type { AppContainer } from './container.js';
-import { openApiSpec } from './presentation/docs/openapi.js';
-import { createApiRouter } from './presentation/http/routes/index.js';
+import type { AppConfig } from '@config/config.js';
+import type { AppContainer } from '@/container.js';
+import { openApiSpec } from '@presentation/docs/openapi.js';
+import { createApiRouter } from '@presentation/http/routes/index.js';
 import {
   createErrorHandler,
   notFoundHandler,
-} from './presentation/http/middlewares/error-handler.js';
-import { csrfProtection } from './presentation/http/middlewares/csrf.js';
-import { requestContext } from './presentation/http/middlewares/request-context.js';
+} from '@presentation/http/middlewares/error-handler.js';
+import { csrfProtection } from '@presentation/http/middlewares/csrf.js';
+import { requestContext } from '@presentation/http/middlewares/request-context.js';
 import {
   corsMiddleware,
   helmetMiddleware,
   jsonBodyParser,
   rateLimitMiddleware,
   rejectOperatorKeys,
-} from './presentation/http/middlewares/security.js';
+} from '@presentation/http/middlewares/security.js';
 
 /**
  * Builds the Express application. It does not listen on a port, so tests can mount it directly.

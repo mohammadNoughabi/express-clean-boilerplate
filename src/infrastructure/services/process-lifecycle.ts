@@ -1,6 +1,6 @@
 import type { Server } from 'node:http';
 import type { Logger } from 'pino';
-import type { DatabaseManager } from '../database/database-manager.js';
+import type { DatabaseManager } from '@infrastructure/database/database-manager.js';
 
 export interface LifecycleOptions {
   readonly server: Server;

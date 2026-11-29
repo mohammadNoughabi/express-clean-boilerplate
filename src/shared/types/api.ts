@@ -1,5 +1,5 @@
-import type { ValidationIssue } from '../../domain/errors/app-error.js';
-import type { PaginationMeta } from '../utils/pagination.js';
+import type { ValidationIssue } from '@domain/errors/app-error.js';
+import type { PaginationMeta } from '@shared/utils/pagination.js';
 
 export interface ApiSuccessBody<T> {
   readonly success: true;

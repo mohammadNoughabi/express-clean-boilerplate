@@ -1,7 +1,7 @@
 import type { Request, Response } from 'express';
 import type { AppConfig } from '../../config/config.js';
 import type { AuthTokens } from '../../application/dtos/user-dto.js';
-import { parseDuration } from '../../shared/utils/duration.js';
+import { parseDuration } from '@shared/utils/duration.js';
 import {
   ACCESS_TOKEN_COOKIE,
   REFRESH_TOKEN_COOKIE,

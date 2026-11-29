@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { ensureUniqueSlug } from '../../src/application/services/unique-slug.js';
-import { parseDuration } from '../../src/shared/utils/duration.js';
-import { buildPaginationMeta, resolvePagination } from '../../src/shared/utils/pagination.js';
-import { slugify } from '../../src/shared/utils/slug.js';
+import { ensureUniqueSlug } from '@application/services/unique-slug.js';
+import { parseDuration } from '@shared/utils/duration.js';
+import { buildPaginationMeta, resolvePagination } from '@shared/utils/pagination.js';
+import { slugify } from '@shared/utils/slug.js';
 
 describe('parseDuration', () => {
   it('converts common duration strings', () => {

@@ -1,6 +1,6 @@
 import request from 'supertest';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { createTestApp, cookieValue, type TestApp } from '../helpers/app.js';
+import { createTestApp, cookieValue, type TestApp } from '@tests/helpers/app.js';
 
 const password = 'correct-horse-1';
 
@@ -31,7 +31,7 @@ describe('authentication and users', () => {
       .set('X-CSRF-Token', token)
       .send({ email: 'ada@example.com', name: 'Ada', password });
     expect(response.status).toBe(201);
-    expect(response.body.data.user.role).toBe('user');
+    expect(response.body.data.user.role).toBe('regular');
     expect(response.body.data.user).not.toHaveProperty('passwordHash');
   });
 

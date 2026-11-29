@@ -1,8 +1,11 @@
 import { Router } from 'express';
-import type { createAuthController } from '../controllers/auth.controller.js';
-import { asyncHandler } from '../middlewares/async-handler.js';
-import { validate } from '../middlewares/validate.js';
-import { loginBodySchema, registerBodySchema } from '../validators/auth.validators.js';
+import type { createAuthController } from '@presentation/http/controllers/auth.controller.js';
+import { asyncHandler } from '@presentation/http/middlewares/async-handler.js';
+import { validate } from '@presentation/http/middlewares/validate.js';
+import {
+  loginBodySchema,
+  registerBodySchema,
+} from '@presentation/http/validators/auth.validators.js';
 
 type AuthController = ReturnType<typeof createAuthController>;
 

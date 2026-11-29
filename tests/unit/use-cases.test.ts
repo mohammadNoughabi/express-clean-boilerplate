@@ -1,14 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { CreateUserUseCase } from '../../src/application/use-cases/create-user.js';
-import { LoginUserUseCase } from '../../src/application/use-cases/login-user.js';
-import { RefreshSessionUseCase } from '../../src/application/use-cases/refresh-session.js';
-import { LogoutUserUseCase } from '../../src/application/use-cases/logout-user.js';
-import { SessionManager } from '../../src/application/services/session-manager.js';
-import { ConflictError, UnauthorizedError } from '../../src/domain/errors/app-error.js';
-import { InMemorySessionStore } from '../../src/infrastructure/repositories/in-memory-session-store.js';
-import { InMemoryUserRepository } from '../../src/infrastructure/repositories/in-memory-user-repository.js';
-import { BcryptPasswordHasher } from '../../src/infrastructure/security/bcrypt-password-hasher.js';
-import { JwtTokenService } from '../../src/infrastructure/security/jwt-token-service.js';
+import { CreateUserUseCase } from '@application/use-cases/create-user.js';
+import { LoginUserUseCase } from '@application/use-cases/login-user.js';
+import { RefreshSessionUseCase } from '@application/use-cases/refresh-session.js';
+import { LogoutUserUseCase } from '@application/use-cases/logout-user.js';
+import { SessionManager } from '@application/services/session-manager.js';
+import { ConflictError, UnauthorizedError } from '@domain/errors/app-error.js';
+import { InMemorySessionStore } from '@infrastructure/repositories/in-memory-session-store.js';
+import { InMemoryUserRepository } from '@infrastructure/repositories/in-memory-user-repository.js';
+import { BcryptPasswordHasher } from '@infrastructure/security/bcrypt-password-hasher.js';
+import { JwtTokenService } from '@infrastructure/security/jwt-token-service.js';
 
 function buildAuth() {
   const users = new InMemoryUserRepository();

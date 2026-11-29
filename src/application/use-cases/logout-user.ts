@@ -1,4 +1,4 @@
-import type { SessionManager } from '../services/session-manager.js';
+import type { SessionManager } from '@application/services/session-manager.js';
 
 export class LogoutUserUseCase {
   constructor(private readonly sessions: SessionManager) {}

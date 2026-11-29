@@ -4,10 +4,10 @@ import type {
   AccessTokenClaims,
   RefreshTokenClaims,
   TokenService,
-} from '../../application/interfaces/token-service.js';
-import { isUserRole } from '../../domain/entities/user.js';
-import { UnauthorizedError } from '../../domain/errors/app-error.js';
-import { JWT_ISSUER } from '../../shared/constants/index.js';
+} from '@application/interfaces/token-service.js';
+import { isUserRole } from '@domain/entities/user.js';
+import { UnauthorizedError } from '@domain/errors/app-error.js';
+import { JWT_ISSUER } from '@shared/constants/index.js';
 
 export interface JwtTokenServiceOptions {
   readonly accessSecret: string;

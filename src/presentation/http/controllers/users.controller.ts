@@ -1,12 +1,12 @@
 import type { Request, Response } from 'express';
-import type { GetUserUseCase } from '../../../application/use-cases/get-user.js';
-import type { ListUsersUseCase } from '../../../application/use-cases/list-users.js';
-import { sendPaginated, sendSuccess } from '../response.js';
-import { getAuth } from '../middlewares/authenticate.js';
-import { validatedInput } from '../middlewares/validate.js';
-import type { PaginationQuery } from '../validators/users.validators.js';
+import type { GetUserUseCase } from '@application/use-cases/get-user.js';
+import type { ListUsersUseCase } from '@application/use-cases/list-users.js';
+import { sendPaginated, sendSuccess } from '@presentation/http/response.js';
+import { getAuth } from '@presentation/http/middlewares/authenticate.js';
+import { validatedInput } from '@presentation/http/middlewares/validate.js';
+import type { PaginationQuery } from '@presentation/http/validators/users.validators.js';
 import type { z } from 'zod';
-import type { idParamsSchema } from '../validators/common.js';
+import type { idParamsSchema } from '@presentation/http/validators/common.js';
 
 export interface UsersControllerDeps {
   readonly getUser: GetUserUseCase;

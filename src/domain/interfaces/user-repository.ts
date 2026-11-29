@@ -1,4 +1,4 @@
-import type { User, UserRole } from '../entities/user.js';
+import type { User, UserRole } from '@domain/entities/user.js';
 
 export interface NewUserRecord {
   readonly email: string;

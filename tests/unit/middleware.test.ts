@@ -5,11 +5,11 @@ import { z } from 'zod';
 import {
   createErrorHandler,
   notFoundHandler,
-} from '../../src/presentation/http/middlewares/error-handler.js';
-import { validate } from '../../src/presentation/http/middlewares/validate.js';
-import { rejectOperatorKeys } from '../../src/presentation/http/middlewares/security.js';
-import { AppError, UnauthorizedError } from '../../src/domain/errors/app-error.js';
-import { testLogger } from '../helpers/app.js';
+} from '@presentation/http/middlewares/error-handler.js';
+import { validate } from '@presentation/http/middlewares/validate.js';
+import { rejectOperatorKeys } from '@presentation/http/middlewares/security.js';
+import { AppError, UnauthorizedError } from '@domain/errors/app-error.js';
+import { testLogger } from '@tests/helpers/app.js';
 
 function buildTestApp(setup: (app: express.Express) => void): express.Express {
   const app = express();

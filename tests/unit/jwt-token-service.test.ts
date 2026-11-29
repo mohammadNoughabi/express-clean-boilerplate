@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { JwtTokenService } from '../../src/infrastructure/security/jwt-token-service.js';
+import { JwtTokenService } from '@infrastructure/security/jwt-token-service.js';
 
 const service = new JwtTokenService({
   accessSecret: 'access-secret-for-unit-tests-0123456789',
@@ -20,12 +20,12 @@ describe('JwtTokenService', () => {
   });
 
   it('never accepts an access token as a refresh token', () => {
-    const access = service.signAccessToken({ sub: 'user-1', role: 'user' });
+    const access = service.signAccessToken({ sub: 'user-1', role: 'regular' });
     expect(() => service.verifyRefreshToken(access)).toThrow(/Invalid token/);
   });
 
   it('rejects tampered tokens', () => {
-    const token = service.signAccessToken({ sub: 'user-1', role: 'user' });
+    const token = service.signAccessToken({ sub: 'user-1', role: 'regular' });
     const tampered = `${token.slice(0, -2)}xx`;
     expect(() => service.verifyAccessToken(tampered)).toThrow(/Invalid token/);
   });

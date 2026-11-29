@@ -1,5 +1,5 @@
 import mongoose from 'mongoose';
-import type { DatabaseProvider } from '../types.js';
+import type { DatabaseProvider } from '@infrastructure/database/types.js';
 
 export class MongoProvider implements DatabaseProvider {
   readonly name = 'mongo';

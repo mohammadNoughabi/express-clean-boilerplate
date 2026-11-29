@@ -1,5 +1,5 @@
 import type { Logger } from 'pino';
-import type { DatabaseProvider, ProviderHealth } from './types.js';
+import type { DatabaseProvider, ProviderHealth } from '@infrastructure/database/types.js';
 
 /** Registers providers, connects them at startup, reports health, and closes them on shutdown. */
 export class DatabaseManager {

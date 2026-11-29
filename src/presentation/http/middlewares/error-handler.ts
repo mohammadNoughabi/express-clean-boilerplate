@@ -3,8 +3,8 @@ import jwt from 'jsonwebtoken';
 import { MulterError } from 'multer';
 import { ZodError } from 'zod';
 import type { Logger } from 'pino';
-import { AppError, type ValidationIssue } from '../../../domain/errors/app-error.js';
-import type { ApiErrorBody } from '../../../shared/types/api.js';
+import { AppError, type ValidationIssue } from '@domain/errors/app-error.js';
+import type { ApiErrorBody } from '@shared/types/api.js';
 
 interface NormalizedError {
   readonly statusCode: number;

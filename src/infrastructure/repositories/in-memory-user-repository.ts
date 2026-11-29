@@ -1,11 +1,11 @@
 import { randomUUID } from 'node:crypto';
-import type { User } from '../../domain/entities/user.js';
-import { ConflictError } from '../../domain/errors/app-error.js';
+import type { User } from '@domain/entities/user.js';
+import { ConflictError } from '@domain/errors/app-error.js';
 import type {
   NewUserRecord,
   UserListQuery,
   UserRepository,
-} from '../../domain/interfaces/user-repository.js';
+} from '@domain/interfaces/user-repository.js';
 
 /** Non-persistent adapter for tests and local experiments. Not for production use. */
 export class InMemoryUserRepository implements UserRepository {

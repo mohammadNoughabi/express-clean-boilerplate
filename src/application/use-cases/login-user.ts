@@ -1,9 +1,9 @@
 import { randomUUID } from 'node:crypto';
-import { UnauthorizedError } from '../../domain/errors/app-error.js';
-import type { UserRepository } from '../../domain/interfaces/user-repository.js';
-import { toPublicUser, type AuthResult } from '../dtos/user-dto.js';
-import type { PasswordHasher } from '../interfaces/password-hasher.js';
-import type { SessionManager } from '../services/session-manager.js';
+import { UnauthorizedError } from '@domain/errors/app-error.js';
+import type { UserRepository } from '@domain/interfaces/user-repository.js';
+import { toPublicUser, type AuthResult } from '@application/dtos/user-dto.js';
+import type { PasswordHasher } from '@application/interfaces/password-hasher.js';
+import type { SessionManager } from '@application/services/session-manager.js';
 
 export interface LoginCommand {
   readonly email: string;

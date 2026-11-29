@@ -1,11 +1,11 @@
 import { randomUUID } from 'node:crypto';
-import type { User } from '../../domain/entities/user.js';
-import { UnauthorizedError } from '../../domain/errors/app-error.js';
-import type { UserRepository } from '../../domain/interfaces/user-repository.js';
-import { safeEqual, sha256 } from '../../shared/utils/crypto.js';
-import type { RefreshSessionStore } from '../interfaces/session-store.js';
-import type { TokenService } from '../interfaces/token-service.js';
-import type { AuthTokens } from '../dtos/user-dto.js';
+import type { User } from '@domain/entities/user.js';
+import { UnauthorizedError } from '@domain/errors/app-error.js';
+import type { UserRepository } from '@domain/interfaces/user-repository.js';
+import { safeEqual, sha256 } from '@shared/utils/crypto.js';
+import type { RefreshSessionStore } from '@application/interfaces/session-store.js';
+import type { TokenService } from '@application/interfaces/token-service.js';
+import type { AuthTokens } from '@application/dtos/user-dto.js';
 
 export interface SessionManagerDeps {
   readonly users: UserRepository;

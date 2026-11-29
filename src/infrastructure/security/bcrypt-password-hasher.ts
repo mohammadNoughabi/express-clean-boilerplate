@@ -1,5 +1,5 @@
 import bcrypt from 'bcryptjs';
-import type { PasswordHasher } from '../../application/interfaces/password-hasher.js';
+import type { PasswordHasher } from '@application/interfaces/password-hasher.js';
 
 export class BcryptPasswordHasher implements PasswordHasher {
   constructor(private readonly rounds: number) {}

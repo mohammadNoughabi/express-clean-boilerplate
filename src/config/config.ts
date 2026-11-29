@@ -1,5 +1,5 @@
-import { parseEnv, type Env } from './env.js';
-import { UPLOAD_EXTENSIONS } from '../shared/constants/index.js';
+import { parseEnv, type Env } from '@config/env.js';
+import { UPLOAD_EXTENSIONS } from '@shared/constants/index.js';
 
 export interface DatabaseOption {
   readonly required: boolean;

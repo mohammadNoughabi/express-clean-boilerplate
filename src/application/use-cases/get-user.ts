@@ -1,7 +1,7 @@
-import type { UserRole } from '../../domain/entities/user.js';
-import { ForbiddenError, NotFoundError } from '../../domain/errors/app-error.js';
-import type { UserRepository } from '../../domain/interfaces/user-repository.js';
-import { toPublicUser, type PublicUser } from '../dtos/user-dto.js';
+import type { UserRole } from '@domain/entities/user.js';
+import { ForbiddenError, NotFoundError } from '@domain/errors/app-error.js';
+import type { UserRepository } from '@domain/interfaces/user-repository.js';
+import { toPublicUser, type PublicUser } from '@application/dtos/user-dto.js';
 
 export interface Requester {
   readonly userId: string;

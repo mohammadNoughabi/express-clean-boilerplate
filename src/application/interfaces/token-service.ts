@@ -1,4 +1,4 @@
-import type { UserRole } from '../../domain/entities/user.js';
+import type { UserRole } from '@domain/entities/user.js';
 
 export interface AccessTokenClaims {
   readonly sub: string;

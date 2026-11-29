@@ -1,4 +1,4 @@
-import { BadRequestError } from '../errors/app-error.js';
+import { BadRequestError } from '@domain/errors/app-error.js';
 
 export type Email = string & { readonly __brand: 'Email' };
 

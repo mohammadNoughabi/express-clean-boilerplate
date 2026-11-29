@@ -1,14 +1,14 @@
 import { Router } from 'express';
 import multer from 'multer';
-import type { createUploadsController } from '../controllers/uploads.controller.js';
-import type { AppConfig } from '../../../config/config.js';
-import type { TokenService } from '../../../application/interfaces/token-service.js';
-import { UPLOAD_EXTENSIONS } from '../../../shared/constants/index.js';
-import { BadRequestError } from '../../../domain/errors/app-error.js';
-import { authenticate } from '../middlewares/authenticate.js';
-import { asyncHandler } from '../middlewares/async-handler.js';
-import { validate } from '../middlewares/validate.js';
-import { fileKeyParamsSchema } from '../validators/upload.validators.js';
+import type { createUploadsController } from '@presentation/http/controllers/uploads.controller.js';
+import type { AppConfig } from '@config/config.js';
+import type { TokenService } from '@application/interfaces/token-service.js';
+import { UPLOAD_EXTENSIONS } from '@shared/constants/index.js';
+import { BadRequestError } from '@domain/errors/app-error.js';
+import { authenticate } from '@presentation/http/middlewares/authenticate.js';
+import { asyncHandler } from '@presentation/http/middlewares/async-handler.js';
+import { validate } from '@presentation/http/middlewares/validate.js';
+import { fileKeyParamsSchema } from '@presentation/http/validators/upload.validators.js';
 
 type UploadsController = ReturnType<typeof createUploadsController>;
 

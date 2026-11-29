@@ -3,7 +3,7 @@ import type { IncomingMessage, ServerResponse } from 'node:http';
 import type { RequestHandler } from 'express';
 import type { Logger } from 'pino';
 import { pinoHttp } from 'pino-http';
-import { REQUEST_ID_HEADER } from '../../../shared/constants/index.js';
+import { REQUEST_ID_HEADER } from '@shared/constants/index.js';
 
 const SAFE_REQUEST_ID = /^[\w.-]{1,128}$/;
 

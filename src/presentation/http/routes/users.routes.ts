@@ -1,10 +1,10 @@
 import { Router } from 'express';
-import type { createUsersController } from '../controllers/users.controller.js';
-import { authenticate, authorize } from '../middlewares/authenticate.js';
-import { asyncHandler } from '../middlewares/async-handler.js';
-import { validate } from '../middlewares/validate.js';
-import type { TokenService } from '../../../application/interfaces/token-service.js';
-import { idParamsSchema, paginationQuerySchema } from '../validators/common.js';
+import type { createUsersController } from '@presentation/http/controllers/users.controller.js';
+import { authenticate, authorize } from '@presentation/http/middlewares/authenticate.js';
+import { asyncHandler } from '@presentation/http/middlewares/async-handler.js';
+import { validate } from '@presentation/http/middlewares/validate.js';
+import type { TokenService } from '@application/interfaces/token-service.js';
+import { idParamsSchema, paginationQuerySchema } from '@presentation/http/validators/common.js';
 
 type UsersController = ReturnType<typeof createUsersController>;
 

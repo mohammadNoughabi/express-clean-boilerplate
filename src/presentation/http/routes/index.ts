@@ -1,14 +1,14 @@
 import { Router } from 'express';
-import type { AppContainer } from '../../../container.js';
-import type { AppConfig } from '../../../config/config.js';
-import { createAuthController } from '../controllers/auth.controller.js';
-import { createHealthController } from '../controllers/health.controller.js';
-import { createUploadsController } from '../controllers/uploads.controller.js';
-import { createUsersController } from '../controllers/users.controller.js';
-import { createAuthRouter } from './auth.routes.js';
-import { createHealthRouter } from './health.routes.js';
-import { createUploadsRouter } from './uploads.routes.js';
-import { createUsersRouter } from './users.routes.js';
+import type { AppContainer } from '@/container.js';
+import type { AppConfig } from '@config/config.js';
+import { createAuthController } from '@presentation/http/controllers/auth.controller.js';
+import { createHealthController } from '@presentation/http/controllers/health.controller.js';
+import { createUploadsController } from '@presentation/http/controllers/uploads.controller.js';
+import { createUsersController } from '@presentation/http/controllers/users.controller.js';
+import { createAuthRouter } from '@presentation/http/routes/auth.routes.js';
+import { createHealthRouter } from '@presentation/http/routes/health.routes.js';
+import { createUploadsRouter } from '@presentation/http/routes/uploads.routes.js';
+import { createUsersRouter } from '@presentation/http/routes/users.routes.js';
 
 /** Builds the API router. Controllers receive only use cases, never infrastructure. */
 export function createApiRouter(container: AppContainer, config: AppConfig): Router {

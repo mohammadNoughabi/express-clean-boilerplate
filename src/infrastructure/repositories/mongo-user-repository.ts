@@ -1,12 +1,12 @@
 /* eslint-disable @typescript-eslint/no-unsafe-class-instance-assignment -- Mongoose schema definitions are plain config objects by design */
 import mongoose from 'mongoose';
-import { USER_ROLES, type User, type UserRole } from '../../domain/entities/user.js';
-import { ConflictError } from '../../domain/errors/app-error.js';
+import { USER_ROLES, type User, type UserRole } from '@domain/entities/user.js';
+import { ConflictError } from '@domain/errors/app-error.js';
 import type {
   NewUserRecord,
   UserListQuery,
   UserRepository,
-} from '../../domain/interfaces/user-repository.js';
+} from '@domain/interfaces/user-repository.js';
 
 interface UserDocument {
   _id: mongoose.Types.ObjectId;
