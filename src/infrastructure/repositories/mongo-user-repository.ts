@@ -23,7 +23,7 @@ const userSchema = new mongoose.Schema(
     email: { type: String, required: true, unique: true, lowercase: true, trim: true },
     name: { type: String, required: true, trim: true },
     passwordHash: { type: String, required: true },
-    role: { type: String, enum: [...USER_ROLES], default: 'user' },
+    role: { type: String, enum: [...USER_ROLES], default: 'regular' },
   },
   { timestamps: true, versionKey: false },
 );

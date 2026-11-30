@@ -1,7 +1,4 @@
-import type {
-  RefreshSession,
-  RefreshSessionStore,
-} from '../../application/interfaces/session-store.js';
+import type { RefreshSession, RefreshSessionStore } from '@application/interfaces/session-store.js';
 
 /** Single-process session store. Use the Redis store when running more than one instance. */
 export class InMemorySessionStore implements RefreshSessionStore {
