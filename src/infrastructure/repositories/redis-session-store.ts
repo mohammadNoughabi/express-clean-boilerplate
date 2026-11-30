@@ -21,7 +21,13 @@ export class RedisSessionStore implements RefreshSessionStore {
   async find(id: string): Promise<RefreshSession | null> {
     const raw = await this.provider.getClient().get(this.key(id));
     if (!raw) return null;
-    const parsed = storedSessionSchema.safeParse(JSON.parse(raw));
+    let json: unknown;
+    try {
+      json = JSON.parse(raw);
+    } catch {
+      return null;
+    }
+    const parsed = storedSessionSchema.safeParse(json);
     if (!parsed.success) return null;
     return {
       id,

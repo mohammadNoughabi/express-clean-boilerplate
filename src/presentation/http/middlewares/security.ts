@@ -47,7 +47,9 @@ export function jsonBodyParser(config: AppConfig): RequestHandler {
 const MAX_SCAN_DEPTH = 10;
 
 function hasOperatorKeys(value: unknown, depth = 0): boolean {
-  if (depth > MAX_SCAN_DEPTH || typeof value !== 'object' || value === null) return false;
+  if (typeof value !== 'object' || value === null) return false;
+  // Input nested beyond what we can inspect is refused rather than trusted.
+  if (depth > MAX_SCAN_DEPTH) return true;
   return Object.entries(value).some(
     ([key, nested]) =>
       key.startsWith('$') || key.includes('.') || hasOperatorKeys(nested, depth + 1),

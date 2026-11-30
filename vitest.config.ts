@@ -1,12 +1,19 @@
 import { defineConfig } from 'vitest/config';
-import tsconfigPaths from 'vite-tsconfig-paths';
 
 export default defineConfig({
-  plugins: [tsconfigPaths()],
+  resolve: {
+    tsconfigPaths: true,
+  },
   test: {
     environment: 'node',
     include: ['tests/**/*.test.ts'],
     env: { NODE_ENV: 'test' },
-    coverage: { provider: 'v8', reporter: ['text', 'html'], include: ['src/**/*.ts'] },
+    setupFiles: [],
+    coverage: {
+      provider: 'v8',
+      reporter: ['text', 'html'],
+      include: ['src/**/*.ts'],
+      exclude: ['**/interfaces/**', '**/types.ts', 'src/shared/types/**', 'src/server.ts'],
+    },
   },
 });
